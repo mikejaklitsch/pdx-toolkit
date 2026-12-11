@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/path/to/hooks/pdx-nav-init.sh" }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "/path/to/hooks/pdx-gui-guard.sh" },
+          { "type": "command", "command": "/path/to/hooks/pdx-nav-guard.sh" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "/path/to/hooks/pdx-edit-guard.sh" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "/path/to/hooks/pdx-stop-lint.sh" },
+          { "type": "command", "command": "/path/to/hooks/pdx-nav-cleanup.sh" }
+        ]
+      }
+    ]
+  }
+}
